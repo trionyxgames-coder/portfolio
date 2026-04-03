@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Javier Leal — Developer Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --bg: #0e0e0e;
+      --surface: #161616;
+      --card: #1c1c1c;
+      --border: #2a2a2a;
+      --accent: #c8f04a;
+      --accent2: #7dd3fc;
+      --text: #f0ede6;
+      --muted: #888;
+      --tag-bg: #232323;
+    }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 15px;
+      min-height: 100vh;
+    }
+    .port {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem 4rem;
+    }
+
+    /* Hero */
+    .hero {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 2.5rem;
+      margin-bottom: 2.5rem;
+    }
+    .hero-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      color: var(--accent);
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+    .hero-name {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(2.2rem, 6vw, 3.5rem);
+      line-height: 1.1;
+      color: var(--text);
+      margin-bottom: .5rem;
+    }
+    .hero-name em {
+      font-style: italic;
+      color: var(--accent);
+    }
+    .hero-sub {
+      color: var(--muted);
+      font-size: 15px;
+      font-weight: 300;
+      max-width: 400px;
+      line-height: 1.7;
+      margin-top: .75rem;
+    }
+    .links {
+      display: flex;
+      gap: 1rem;
+      margin-top: 1.5rem;
+      flex-wrap: wrap;
+    }
+    .lnk {
+      font-size: 12px;
+      font-family: 'DM Mono', monospace;
+      letter-spacing: .05em;
+      padding: .35rem .8rem;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      border-radius: 4px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: border-color .15s, color .15s;
+    }
+    .lnk:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Section label */
+    .section-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      color: var(--muted);
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      margin-bottom: 1.25rem;
+    }
+
+    /* Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-bottom: 2.5rem;
+    }
+    @media (max-width: 520px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+
+    /* Cards */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.25rem;
+      cursor: pointer;
+      transition: border-color .2s, transform .2s;
+      position: relative;
+      overflow: hidden;
+    }
+    .card:hover {
+      border-color: #444;
+      transform: translateY(-2px);
+    }
+    .card.featured {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: start;
+      gap: 1rem;
+    }
+    @media (max-width: 520px) {
+      .card.featured { grid-template-columns: 1fr; }
+    }
+    .card-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: .35rem;
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: .75rem;
+    }
+    .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      display: inline-block;
+    }
+    .dot.blue   { background: var(--accent2); }
+    .dot.red    { background: #f87171; }
+    .dot.purple { background: #a78bfa; }
+
+    .card-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.15rem;
+      color: var(--text);
+      margin-bottom: .5rem;
+      line-height: 1.3;
+    }
+    .card-desc {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.65;
+      font-weight: 300;
+    }
+    .tags {
+      display: flex;
+      gap: .4rem;
+      flex-wrap: wrap;
+      margin-top: .85rem;
+    }
+    .tag {
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      padding: .2rem .5rem;
+      border-radius: 4px;
+      background: var(--tag-bg);
+      color: #666;
+      border: 1px solid #222;
+      letter-spacing: .04em;
+    }
+    .card-year {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      color: #444;
+      position: absolute;
+      top: 1.25rem;
+      right: 1.25rem;
+    }
+
+    /* About */
+    .about {
+      border-top: 1px solid var(--border);
+      padding-top: 2rem;
+    }
+    .about p {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.8;
+      font-weight: 300;
+      max-width: 560px;
+    }
+    .skills-row {
+      display: flex;
+      gap: .5rem;
+      flex-wrap: wrap;
+      margin-top: 1rem;
+    }
+    .skill {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      color: #555;
+      letter-spacing: .04em;
+    }
+    .skill::after { content: '·'; margin-left: .5rem; color: #333; }
+    .skill:last-child::after { content: ''; }
+  </style>
+</head>
+<body>
+  <div class="port">
+
+    <header class="hero">
+      <div class="hero-label">Portfolio · Developer</div>
+      <h1 class="hero-name">Javier Leal<br><em>builds things.</em></h1>
+      <p class="hero-sub">Self-taught developer. Years of practice building tools, web apps, and experiments I actually use.</p>
+      <div class="links">
+        <a class="lnk" href="https://github.com/trionyxgames-coder" target="_blank" rel="noopener">GitHub ↗</a>
+        <a class="lnk" href="https://www.linkedin.com/in/javier-l-6aa432112/" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a class="lnk" href="mailto:trionyxgames@gmail.com">trionyxgames@gmail.com</a>
+      </div>
+    </header>
+
+    <div class="section-label">Projects</div>
+
+    <div class="grid">
+
+      <!-- Featured project — replace with your best work -->
+      <div class="card featured">
+        <div>
+          <div class="card-tag"><span class="dot"></span> Web App</div>
+          <div class="card-title">Your Featured Project</div>
+          <div class="card-desc">Describe your best project here. What does it do? Why did you build it? What problem does it solve? 2–3 sentences is perfect.</div>
+          <div class="tags">
+            <span class="tag">JavaScript</span>
+            <span class="tag">HTML</span>
+            <span class="tag">CSS</span>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:.5rem;align-items:flex-end">
+          <a class="lnk" href="#" target="_blank" rel="noopener" style="white-space:nowrap">Live demo ↗</a>
+          <a class="lnk" href="https://github.com/trionyxgames-coder" target="_blank" rel="noopener" style="white-space:nowrap">Code ↗</a>
+        </div>
+      </div>
+
+      <!-- Project 2 -->
+      <div class="card">
+        <div class="card-year">2024</div>
+        <div class="card-tag"><span class="dot blue"></span> Tool</div>
+        <div class="card-title">Project Two</div>
+        <div class="card-desc">Short description of what this project does and why it's interesting.</div>
+        <div class="tags">
+          <span class="tag">Python</span>
+          <span class="tag">API</span>
+        </div>
+      </div>
+
+      <!-- Project 3 -->
+      <div class="card">
+        <div class="card-year">2023</div>
+        <div class="card-tag"><span class="dot purple"></span> App</div>
+        <div class="card-title">Project Three</div>
+        <div class="card-desc">Short description of what this project does and why it's interesting.</div>
+        <div class="tags">
+          <span class="tag">React</span>
+          <span class="tag">CSS</span>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="about">
+      <div class="section-label" style="margin-bottom:1rem">About</div>
+      <p>Not a CS grad — just someone who started building things out of curiosity and never stopped. Every project here solves a real problem. Always learning, always shipping.</p>
+      <div class="skills-row">
+        <span class="skill">JavaScript</span>
+        <span class="skill">Python</span>
+        <span class="skill">React</span>
+        <span class="skill">HTML / CSS</span>
+        <span class="skill">Git</span>
+      </div>
+    </div>
+
+  </div>
+</body>
+</html>
